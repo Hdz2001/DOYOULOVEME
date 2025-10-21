@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Do You Love Me?</title>
+<!-- Google Cute Font -->
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Quicksand', sans-serif;
+    text-align: center;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    
+    background-image: url("mainBG.jpg");
+    background-size: cover;        /* Ensures the image covers the whole page */
+    background-position: center;   /* Centers the image */
+    background-repeat: no-repeat;  /* Prevents tiling */
+    background-attachment: fixed;  /* Keeps the background in place when scrolling */
+  }
+  h1 {
+    font-size: 32px;
+    color: #ff4d79;
+    margin-bottom: 10px;
+  }
+  #cuteGif {
+    width: 500px;
+    margin: 0 auto 20px auto;
+  }
+  #questionContainer {
+    position: relative;
+    width: 400px;
+    height: 200px;
+    margin: 0 auto;
+  }
+
+  #yesBtn {
+    background-color: #ff4d79;
+    color: white;
+    left: 80px;
+  }
+  #yesBtn:hover {
+    background-color: #ffb6d9 !important; /* light pink hover */
+    color: #ff1a5b;
+    transform: scale(1.1); /* cute pop effect */
+    box-shadow: 0 6px 14px rgba(255, 105, 180, 0.4); /* extra glow on hover */
+    }
+
+    #yesBtn:hover::after {
+        content: " ❤️";
+    }  
+
+  #noBtn {
+    background-color: #ff4d79;
+    color: white;
+    left: 220px;
+  }
+
+  #yesBtn, #noBtn {
+    padding: 14px 20px; 
+    font-size: 18px; 
+    font-weight: bold; 
+    border: none; 
+    border-radius: 30px; /* more rounded */ 
+    cursor: pointer; 
+    position: absolute; 
+    transition: all 0.3s ease; 
+    box-shadow: 0 4px 10px rgba(255, 0, 85, 0.2); /* soft pink shadow */
+   }
+
+    /* General buttons styling (music play button) */
+    button:not(#yesBtn):not(#noBtn) {
+        padding: 8px 14px;
+        font-size: 18px;
+        font-weight: bold;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(255, 0, 85, 0.2);
+    }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 24px;
+    animation: floatUp 4s linear infinite;
+    opacity: 0.7;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 0.8; }
+    100% { transform: translateY(-800px) scale(1.5); opacity: 0; }
+  }
+
+</style>
+</head>
+
+<body>
+  <h1>Yêu nhể cưới nhể ahihi habibi 👩🏻‍❤️‍👨🏻❤️</h1>
+  <img id="cuteGif" src="up.gif" alt="Cute Love">
+  <div id="questionContainer">
+    <button id="yesBtn">Dìa diaaa</button>
+    <button id="noBtn">Nố nồ</button>
+  </div>
+
+
+    <!-- Music Controls -->
+<div id="musicControls" style="
+        font-family:'Quicksand', sans-serif; 
+        text-align:center; 
+        color:#ff3366;
+        margin-top:20px;
+        display:inline-block;
+    ">
+
+    <!-- Audio -->
+    <audio id="bgMusic" src="lovestory1.mp3"></audio>
+
+    <!-- Play/Pause Button -->
+    <button id="playPauseBtn" style="
+        padding:8px 14px; 
+        border-radius:30px; 
+        border:none; 
+        background:#ff4d79; 
+        color:white; 
+        font-size:20px; 
+        cursor:pointer;
+        box-shadow:0 4px 10px rgba(255,0,85,0.3);
+        display:block;
+        margin:0 auto 10px auto;
+    ">❤️</button>
+
+    <!-- Volume Slider -->
+    <div style="margin-bottom:10px;">
+    <label for="volumeSlider" style="font-weight:bold; margin-right:5px; font-size:20px; color:#ff3366;">Volume:</label>
+    <input type="range" id="volumeSlider" min="0" max="100" value="100" style="
+    -webkit-appearance:none; 
+    width:200px; 
+    height:8px; 
+    border-radius:10px; 
+    background:#ffc0cb; 
+    outline:none;
+    cursor:pointer;
+    ">
+    </div>
+
+    <!-- Progress Slider -->
+    <div>
+    <input type="range" id="progressBar" min="0" max="100" value="0" style="
+    -webkit-appearance:none; 
+    width:250px; 
+    height:10px; 
+    border-radius:10px; 
+    background:#ffb6d9; 
+    outline:none; 
+    cursor:pointer;
+    ">
+    <div style="margin-top:5px; font-size:18px; font-weight:bold; color:#ff3366;">
+    <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+    </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const questionContainer = document.getElementById("questionContainer");
+
+  noBtn.addEventListener("mouseover", () => {
+    const newX = Math.floor(Math.random() * (questionContainer.offsetWidth - noBtn.offsetWidth));
+    const newY = Math.floor(Math.random() * (questionContainer.offsetHeight - noBtn.offsetHeight));
+    noBtn.style.left = `${newX}px`;
+    noBtn.style.top = `${newY}px`;
+  });
+
+  yesBtn.addEventListener("click", () => {
+    window.location.href = "loading.html"; // go to next page
+  });
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = '<img src="thngoc.jpg" style="width:30px; height:30px;">';
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => {
+      heart.remove();
+    }, 5000);
+  }
+  setInterval(createHeart, 700);
+
+  <!-- Music Controls -->
+    const music = document.getElementById("bgMusic");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const volumeSlider = document.getElementById("volumeSlider");
+    const progressBar = document.getElementById("progressBar");
+    const currentTimeElem = document.getElementById("currentTime");
+    const durationElem = document.getElementById("duration");
+
+    // Initial volume
+    music.volume = volumeSlider.value / 100;
+
+    // Play / Pause
+    playPauseBtn.addEventListener("click", () => {
+    if (music.paused) {
+        music.play();
+        playPauseBtn.textContent = "⏸️"; // change to pause icon
+    } else {
+        music.pause();
+        playPauseBtn.textContent = "❤️"; // back to heart
+    }
+    });
+
+    // Volume control
+    volumeSlider.addEventListener("input", () => {
+    music.volume = volumeSlider.value / 100;
+    });
+
+    // Update progress bar and current time
+    music.addEventListener("timeupdate", () => {
+    const progressPercent = (music.currentTime / music.duration) * 100;
+    progressBar.value = progressPercent || 0;
+
+    // Update current time display
+    const minutes = Math.floor(music.currentTime / 60);
+    const seconds = Math.floor(music.currentTime % 60).toString().padStart(2, '0');
+    currentTimeElem.textContent = `${minutes}:${seconds}`;
+    });
+
+    // Set duration when metadata is loaded
+    music.addEventListener("loadedmetadata", () => {
+    const minutes = Math.floor(music.duration / 60);
+    const seconds = Math.floor(music.duration % 60).toString().padStart(2, '0');
+    durationElem.textContent = `${minutes}:${seconds}`;
+    });
+
+    // Seek song when progress bar is changed
+    progressBar.addEventListener("input", () => {
+    music.currentTime = (progressBar.value / 100) * music.duration;
+    });
+
+</script>
+</body>
+</html>
